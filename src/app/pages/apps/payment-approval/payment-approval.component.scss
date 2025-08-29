@@ -1,0 +1,34 @@
+.payment-details p {
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 0.6rem;
+}
+
+.payment-details strong {
+  color: #1a1a1a;
+}
+
+.attachment a {
+  color: #0d6efd;
+  font-weight: 500;
+}
+
+.attachment a:hover {
+  color: #0a58ca;
+  text-decoration: underline;
+}
+
+.modal-body {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.modal-footer {
+  justify-content: flex-end;
+}
+
+.btn-success {
+  padding: 0.7rem 1.5rem;
+  font-size: 1.1rem;
+  border-radius: 0.3rem;
+}

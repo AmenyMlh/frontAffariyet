@@ -1,0 +1,120 @@
+// Variables personnalisables (couleurs Bootstrap)
+$primary: #0d6efd;
+$success: #198754;
+$warning: #ffc107;
+$danger: #dc3545;
+$light: #f8f9fa;
+$gray: #6c757d;
+
+// Container principal
+.dashboard-agency {
+  h3 {
+    font-weight: 600;
+    color: $gray;
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+  }
+
+  .card {
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+    min-height: 100px;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-header {
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.6rem 1rem;
+    }
+
+    .card-body {
+      padding: 0.8rem 1rem;
+
+      apx-chart {
+        display: block;
+        width: 100%;
+      }
+    }
+  }
+
+  .stat-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1rem;
+
+    .icon {
+      font-size: 1.5rem;
+      background-color: rgba($primary, 0.08);
+      color: $primary;
+      padding: 0.5rem;
+      border-radius: 50%;
+    }
+
+    .count {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: $primary;
+    }
+
+    .label {
+      font-size: 0.8rem;
+      color: $gray;
+    }
+  }
+
+  .alert-warning {
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .animated-number {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #256102;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .fs-1 {
+    font-size: 1.8rem !important;
+  }
+
+  // Responsive
+  @media (max-width: 768px) {
+    .card-body {
+      padding: 0.8rem;
+    }
+
+    .stat-card {
+      flex-direction: column;
+      align-items: flex-start;
+
+      .icon {
+        margin-bottom: 0.4rem;
+      }
+    }
+  }
+}
+
+// Animation de fade-in vers le haut
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeInUp 0.5s ease forwards;
+  opacity: 0;
+}

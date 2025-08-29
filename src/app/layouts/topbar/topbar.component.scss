@@ -1,0 +1,16 @@
+
+.unread-notification {
+  background-color: #f8d7da; 
+  border-radius: 6px;
+}
+.bg-color {
+  background-color: #1b4838 !important; 
+}
+.chat-floating-box {
+  position: fixed;
+  bottom: 0;
+  right: calc(20px + 320px * var(--chat-index));
+  width: 320px;
+  z-index: 1050;
+}
+

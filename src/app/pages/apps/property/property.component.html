@@ -1,0 +1,179 @@
+<!-- Properties Table -->
+<div *ngIf="isActive; else payMessage">
+  <div class="row">
+  <div class="col-lg-12">
+    <div class="card">
+      <div class="card-header"></div>
+      <div class="card-body">
+        <div id="customerList">
+          <div class="row g-4 mb-3">
+            <div class="col-sm-auto">
+              <div class="d-flex gap-1">
+                <div class="search-box ms-2">
+                  <input type="text" class="form-control search" placeholder="Rechercher..."
+                    [(ngModel)]="service.searchTerm">
+                  <i class="ri-search-line search-icon"></i>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm">
+              <div class="d-flex justify-content-sm-end">
+                <button type="button" class="btn btn-success add-btn" (click)="openAddForm()">
+                  <i class="ri-add-line align-bottom me-1"></i> Ajouter un bien
+                </button>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Section -->
+          <div class="row g-4 mb-3">
+            <div class="col-sm-auto">
+              <div class="d-flex gap-1">
+                <label for="filterType" class="form-label">Type:</label>
+                <select class="form-select" [(ngModel)]="filter.type" id="filterType">
+                  <option value="">Tous</option>
+                  <option value="HOUSE">Maison</option>
+                  <option value="APARTMENT">Appartement</option>
+                  <option value="COMMERCIAL">Commercial</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-sm-auto">
+              <div class="d-flex gap-1">
+                <label for="filterStatus" class="form-label">Statut:</label>
+                <select class="form-select" [(ngModel)]="filter.propertyStatus" id="filterStatus">
+                  <option value="">Tous</option>
+                  <option value="AVAILABLE">Disponible</option>
+                  <option value="SOLD">Vendu</option>
+                  <option value="RENTED">Loué</option>
+                </select>
+              </div>
+            </div>
+            <!-- New Filter for Price -->
+            <div class="col-sm-auto">
+              <div class="d-flex gap-1">
+                <label for="filterPriceMin">Prix minimum</label>
+                <input id="filterPriceMin" [(ngModel)]="filter.priceMin" name="priceMin" placeholder="Prix minimum"
+                  type="number" class="form-control" />
+              </div>
+            </div>
+            <div class="col-sm-auto">
+              <div class="d-flex gap-1">
+                <label for="filterPriceMax">Prix maximum</label>
+                <input id="filterPriceMax" [(ngModel)]="filter.priceMax" name="priceMax" placeholder="Prix maximum"
+                  type="number" class="form-control" />
+              </div>
+            </div>
+            <!-- New Filter for Location -->
+            <div class="col-sm-auto">
+              <div class="d-flex gap-1">
+                <label for="filterLocation" class="form-label">Emplacement:</label>
+                <input type="text" class="form-control" [(ngModel)]="filter.location" id="filterLocation"
+                  placeholder="Emplacement">
+              </div>
+            </div>
+          </div>
+
+          <div class="table-responsive table-card mt-3 mb-1">
+            <table class="table">
+              <thead>
+                <tr class="bg-light text-muted">
+                  <th class="sort" data-sort="titre">Titre</th>
+                  <th class="sort" data-sort="description">Description</th>
+                  <th class="sort" data-sort="type">Type</th>
+                  <th class="sort" data-sort="location">Emplacement</th>
+                  <th class="sort" data-sort="status">Statut</th>
+                  <th class="sort" data-sort="price">Prix</th>
+                  <th class="sort">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Apply FilterPropertiesPipe -->
+                <tr *ngFor="let data of properties 
+                          | filterProperties: { 
+                            title: service.searchTerm, 
+                            description: service.searchTerm, 
+                            type: filter.type, 
+                            propertyStatus: filter.propertyStatus, 
+                            priceMin: filter.priceMin, 
+                            priceMax: filter.priceMax, 
+                            location: filter.location }" id="lj_{{data.id}}">
+                  <td><ngb-highlight [result]="data.title" [term]="service.searchTerm"></ngb-highlight></td>
+                  <td><ngb-highlight [result]="data.description" [term]="service.searchTerm"></ngb-highlight></td>
+                  <td><ngb-highlight [result]="data.type" [term]="service.searchTerm"></ngb-highlight></td>
+                  <td><ngb-highlight [result]="data.location" [term]="service.searchTerm"></ngb-highlight></td>
+                  <td><ngb-highlight [result]="data.propertyStatus" [term]="service.searchTerm">
+                      <span class="badge badge-success">{{ data.propertyStatus }}</span></ngb-highlight>
+                  </td>
+                  <td><ngb-highlight [result]="data.price | currency: 'TND ' : true"
+                      [term]="service.searchTerm"></ngb-highlight></td>
+                  <td>
+                    <div class="d-flex gap-2">
+                      <button class="btn link-primary" 
+                        (click)="editProperty(data.id)">
+                        <i class="ri-edit-2-line"></i>
+                      </button>
+                      <button class="btn link-primary" data-bs-toggle="modal" data-bs-target="#showModal"
+                        (click)="openViewProperty(data.id)">
+                        <i class="ri-eye-line"></i>
+                      </button>
+                      <button class="btn link-danger" data-bs-toggle="modal" data-bs-target="#deleteRecordModal"
+                        (click)="confirm(deleteModel, data.id)">
+                        <i class="ri-delete-bin-5-line"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="row justify-content-md-between align-items-md-center">
+            <div class="col col-sm-6">
+              <!-- Optional Data Info -->
+            </div>
+            <div class="col col-sm-6">
+              <div class="text-sm-right float-end listjs-pagination">
+                <!-- Optional Pagination Component -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<ng-template #deleteModel let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">Confirmer la suppression</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer" (click)="close()"></button>
+  </div>
+  <div class="modal-body">
+    <p>Êtes-vous sûr de vouloir supprimer cet élément ?</p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+    <button type="button" class="btn btn-danger" (click)="deleteProperty()">Supprimer</button>
+  </div>
+</ng-template>
+
+
+<app-property-form
+  *ngIf="showForm"
+  [isEdit]="isEdit"
+  [property]="selectedProperty"
+  (formSubmitted)="onFormSubmit($event)"
+  (fileSelected)="handleFileSelection($event)"
+  >
+</app-property-form>
+
+<ng-template #payMessage>
+  <div class="alert alert-warning" role="alert">
+    Votre abonnement n’est pas actif. Merci de procéder au paiement pour accéder à cette fonctionnalité.
+  </div>
+</ng-template>

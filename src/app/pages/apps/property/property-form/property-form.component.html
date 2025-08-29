@@ -1,0 +1,120 @@
+<div *ngIf="isActive; else payMessage">
+  <div class="property-form">
+  <h5 class="mb-4">{{ isEdit ? 'Modifier la propriété' : 'Ajouter une propriété' }}</h5>
+
+  <form #propertyForm="ngForm" (ngSubmit)="submitForm()">
+    <!-- Titre -->
+    <div class="mb-3">
+      <label class="form-label">Titre</label>
+      <input type="text" class="form-control" placeholder="Entrez le titre du bien" [(ngModel)]="property.title" name="title" required />
+    </div>
+
+    <!-- Description -->
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea class="form-control" placeholder="Décrivez la propriété" [(ngModel)]="property.description" name="description" required></textarea>
+    </div>
+
+    <!-- Type -->
+    <div class="mb-3">
+      <label class="form-label">Type</label>
+      <select class="form-select" [(ngModel)]="property.type" name="type" required>
+        <option value="" disabled selected>Choisissez un type</option>
+        <option value="HOUSE">Maison</option>
+        <option value="APARTMENT">Appartement</option>
+        <option value="COMMERCIAL">Commercial</option>
+      </select>
+    </div>
+
+    <!-- Statut -->
+    <div class="mb-3">
+      <label class="form-label">Statut</label>
+      <select class="form-select" [(ngModel)]="property.propertyStatus" name="propertyStatus" required>
+        <option value="" disabled selected>Choisissez un statut</option>
+        <option value="AVAILABLE">Disponible</option>
+        <option value="SOLD">Vendu</option>
+        <option value="RENTED">Loué</option>
+      </select>
+    </div>
+
+    <!-- Type de standing -->
+    <div class="mb-3">
+      <label class="form-label">Type de standing</label>
+      <select class="form-select" [(ngModel)]="property.typeStanding" name="typeStanding">
+        <option [ngValue]="null" disabled selected>Choisissez le standing</option>
+        <option value="HAUT">Haut</option>
+        <option value="MOYEN">Moyen</option>
+        <option value="LUXE">Luxe</option>
+      </select>
+    </div>
+
+    <!-- Prix -->
+    <div class="mb-3">
+      <label class="form-label">Prix</label>
+      <input type="number" class="form-control" placeholder="Entrez le prix en TND" [(ngModel)]="property.price" name="price" required />
+    </div>
+
+    <!-- Emplacement -->
+    <div class="mb-3">
+      <label class="form-label">Emplacement</label>
+      <input type="text" class="form-control" placeholder="Ex: Tunis, Sfax..." [(ngModel)]="property.location" name="location" required />
+    </div>
+
+    <!-- Nombre de pièces -->
+    <div class="mb-3">
+      <label class="form-label">Nombre de pièces</label>
+      <input type="number" class="form-control" placeholder="Ex: 4" [(ngModel)]="property.piecesNumb" name="piecesNumb" />
+    </div>
+
+    <!-- Salles de bain -->
+    <div class="mb-3">
+      <label class="form-label">Salles de bain</label>
+      <input type="number" class="form-control" placeholder="Ex: 2" [(ngModel)]="property.bathNumb" name="bathNumb" />
+    </div>
+
+    <!-- Cuisines -->
+    <div class="mb-3">
+      <label class="form-label">Cuisines</label>
+      <input type="number" class="form-control" placeholder="Ex: 1" [(ngModel)]="property.kitchenNumb" name="kitchenNumb" />
+    </div>
+
+    <!-- Nombre d'étages -->
+    <div class="mb-3">
+      <label class="form-label">Nombre d'étages</label>
+      <input type="number" class="form-control" placeholder="Ex: 2" [(ngModel)]="property.nbrEtage" name="nbrEtage" />
+    </div>
+
+    <!-- Superficie -->
+    <div class="mb-3">
+      <label class="form-label">Superficie (m²)</label>
+      <input type="number" class="form-control" placeholder="Ex: 120" [(ngModel)]="property.area" name="area" />
+    </div>
+
+    <!-- Fichiers -->
+    <div class="mb-3">
+      <label class="form-label">Fichiers</label>
+      <input type="file" class="form-control" (change)="onFileSelect($event, 'files')" multiple />
+    </div>
+
+    <!-- Images -->
+    <div class="mb-3">
+      <label class="form-label">Images</label>
+      <input type="file" class="form-control" (change)="onFileSelect($event, 'images')" multiple />
+    </div>
+
+    <!-- Boutons alignés à droite -->
+    <div class="d-flex justify-content-end gap-2 mt-3">
+      <button type="submit" class="btn btn-success add-btn">
+        {{ isEdit ? 'Mettre à jour' : 'Ajouter' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()">Annuler</button>
+    </div>
+  </form>
+</div>
+</div>
+
+<ng-template #payMessage>
+  <div class="alert alert-warning" role="alert">
+    Votre abonnement n’est pas actif. Merci de procéder au paiement pour accéder à cette fonctionnalité.
+  </div>
+</ng-template>

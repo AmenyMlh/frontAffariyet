@@ -1,0 +1,142 @@
+<!-- Alert Section -->
+<div *ngIf="showAlert" class="alert alert-{{ alertType }} alert-border-left alert-dismissible fade show custom-alert" role="alert">
+    {{ alertMessage }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" (click)="onCloseAlert()"></button> 
+  </div>
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-header">
+          <!--<h4 class="card-title mb-0">Ajouter, Modifier & Supprimer</h4>-->
+        </div>
+        <!-- end card header -->
+  
+        <div class="card-body">
+          <div id="customerList">
+            <div class="row g-4 mb-3">
+  
+              <div class="col-sm-auto">
+                <div class="d-flex gap-1">
+                  <div class="search-box ms-2">
+                    <input type="text" class="form-control search" placeholder="Rechercher..." [(ngModel)]="service.searchTerm">
+                    <i class="ri-search-line search-icon"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm">
+                <div class="d-flex justify-content-sm-end">
+                  <button type="button" class="btn btn-success add-btn" data-bs-toggle="modal" id="create-btn"
+                    data-bs-target="#showModal" (click)="openModal(content)">
+                    <i class="ri-add-line align-bottom me-1"></i> Ajouter un abonnement
+                  </button>
+                </div>
+              </div>
+            </div>
+  
+            <div class="table-responsive table-card mt-3 mb-1">
+              <table class="table">
+                <thead>
+                  <tr class="bg-light text-muted">
+                    <th class="sort" data-sort="duration">Durée (mois)</th>
+                    <th class="sort" data-sort="price">Prix</th>
+                    <th class="sort">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let data of subscriptions" id="lj_{{data.id}}">
+                    <td>
+                      <ngb-highlight [result]="data.durationInMonths.toString()" [term]="service.searchTerm"></ngb-highlight>
+                    </td>
+                    <td>
+                      <ngb-highlight [result]="data.price | currency:'TND ':true" [term]="service.searchTerm"></ngb-highlight>
+                    </td>
+                    <td>
+                      <div class="d-flex gap-2">
+                        <div class="edit">
+                          <button class="btn link-primary edit-item-btn" data-bs-toggle="modal" data-bs-target="#showModal"
+                            (click)="editModal(content,data.id)">
+                            <i class="ri-edit-2-line"></i> 
+                          </button>
+                        </div>
+                        <div class="edit">
+                          <button class="btn link-primary edit-item-btn" data-bs-toggle="modal" data-bs-target="#showModal">
+                            <i class="ri-eye-line"></i> 
+                          </button>
+                        </div>
+                        <div class="remove">
+                          <button class="btn link-danger remove-item-btn" data-bs-toggle="modal"
+                            data-bs-target="#deleteRecordModal" (click)="confirm(deleteModel, data.id)">
+                            <i class="ri-delete-bin-5-line"></i> 
+                          </button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+  
+            <div class="row justify-content-md-between align-items-md-center">
+              <div class="col col-sm-6">
+                <!--<div class="dataTables_info mb-2" id="tickets-table_info" role="status" aria-live="polite">
+                  Showing {{ service.startIndex }} to {{ service.endIndex }} of {{ service.totalRecords }} entries
+                </div>-->
+              </div>
+              <!-- Pagination -->
+              <div class="col col-sm-6">
+                <div class="text-sm-right float-end listjs-pagination">
+                  <!--<ngb-pagination [collectionSize]="(total | async)!" [(page)]="service.page" [pageSize]="service.pageSize">
+                  </ngb-pagination>-->
+                </div>
+              </div>
+              <!-- End Pagination -->
+            </div>
+          </div>
+        </div>
+        <!-- end card -->
+      </div>
+      <!-- end col -->
+    </div>
+    <!-- end col -->
+  </div>
+  <!-- end row -->
+  
+  <!-- Add/Edit abo -->
+  <ng-template #content let-modal>
+    <div class="modal-header">
+      <h5 class="modal-title">{{isEdit ? 'Modifier un abonnement' : 'Ajouter un abonnement'}}</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="close()"></button>
+    </div>
+    <div class="modal-body">
+      <form #subscriptionForm="ngForm">
+        <!-- Duration -->
+        <div class="mb-3">
+          <label for="duration" class="form-label">Durée (mois)</label>
+          <input type="number" class="form-control" id="duration" placeholder="Entrez la durée" [(ngModel)]="subscription.durationInMonths" name="duration" required>
+        </div>
+  
+        <!-- Price -->
+        <div class="mb-3">
+          <label for="price" class="form-label">Prix</label>
+          <input type="number" class="form-control" id="price" placeholder="Entrez le prix" [(ngModel)]="subscription.price" name="price" required>
+        </div>
+  
+        <button type="button" class="btn btn-success add-btn" (click)="submitForm()">{{isEdit ? 'Mettre à jour' : 'Ajouter'}}</button>
+      </form>
+    </div>
+  </ng-template>
+  
+  <!-- Modal for delete confirmation -->
+  <ng-template #deleteModel let-modal>
+    <div class="modal-header">
+      <h5 class="modal-title">Confirmer la suppression</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer" (click)="close()"></button>
+    </div>
+    <div class="modal-body">
+      <p>Êtes-vous sûr de vouloir supprimer cet abonnement ?</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-danger" (click)="deleteSubscription()">Supprimer</button>
+    </div>
+  </ng-template>
+  

@@ -1,0 +1,165 @@
+
+
+<div class="row">
+  <div class="col-12">
+    <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+      <h4 class="mb-sm-0">Mes rendez-vous</h4>
+
+      <div class="page-title-right">
+        <ol class="breadcrumb m-0">
+          <li class="breadcrumb-item"><a href="javascript: void(0);">Mes rendez-vous</a></li>
+          <li class="breadcrumb-item active">Liste des rendez-vous</li>
+
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container mt-4">
+
+  <div class="card mt-4">
+    <div class="card-body pt-0">
+      <div class="table-responsive table-card mb-1">
+        <table class="table table-nowrap align-middle">
+          <thead class="text-muted table-light">
+            <tr class="text-uppercase">
+              <th>🏠 Propriété</th>
+              <th>📍 Adresse</th>
+              <th>🏢 Agence</th>
+              <th>📅 Date</th>
+              <th>📋 Statut</th>
+              <th class="text-center">⚙️ Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let appt of appointments; let i = index">
+              <td>
+                <span class="fw-semibold">{{ propertyTitle }} </span>
+              </td>
+              <td>
+                {{ propertyAddress || 'Non disponible' }}
+              </td>
+              <td>
+                {{ agencyName || 'Agence inconnue' }}
+              </td>
+
+              <td>
+                <i class="ri-calendar-line text-primary me-1"></i>
+                {{ formatDateFr(appt.appointmentDate) }}
+              </td>
+              <td>
+                <span *ngIf="appt.status === 'CONFIRMED'"
+                  class="badge bg-success-subtle text-success text-uppercase">Confirmé</span>
+                <span *ngIf="appt.status === 'CANCELLED'"
+                  class="badge bg-danger-subtle text-danger text-uppercase">Annulé</span>
+                <span *ngIf="appt.status === 'REJECTED'"
+                  class="badge bg-danger-subtle text-danger text-uppercase">Rejeté</span>
+                <span *ngIf="appt.status === 'PENDING'" class="badge bg-warning-subtle text-warning text-uppercase">En
+                  attente</span>
+              </td>
+
+              <td class="text-center">
+                <ul class="list-inline hstack gap-2 mb-0 justify-content-center">
+                  <li class="list-inline-item" data-bs-toggle="tooltip" title="Voir les détails">
+
+                  </li>
+                  <li class="list-inline-item" data-bs-toggle="tooltip" title="Annuler le rendez-vous"
+                    *ngIf="appt.status !== 'REJECTED' && appt.status !== 'CANCELLED'">
+                    <button class="btn btn-sm btn-danger" (click)="cancelAppointment(appt)">
+                      <i class="ri-close-circle-line"></i> Anuuler
+                    </button>
+                  </li>
+                  <li class="list-inline-item" *ngIf="appt.status === 'CANCELLED'">
+                                        <button class="btn btn-sm btn-secondary" (click)="viewCancellationReason(appt)">
+                                            <i class="ri-information-line"></i> Voir la raison
+                                        </button>
+                                    </li>
+                                    <li class="list-inline-item" *ngIf="appt.status === 'CONFIRMED'">
+                                        <button class="btn btn-outline-secondary bg-light btn-sm"
+                                            (click)="goToVisitDetails(appt.id)">
+                                            <i class="ri-eye-line"></i> Voir détails
+                                        </button>
+                                    </li>
+
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="noresult" *ngIf="appointments.length === 0 && !loading">
+          <div class="text-center">
+            <h5 class="mt-2">Aucun rendez-vous trouvé</h5>
+            <p class="text-muted">Essayez d'ajuster vos filtres ou réessayez plus tard.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- Modal confirmation annulation -->
+<div class="modal fade" [ngClass]="{ show: showCancelModal }"
+  [ngStyle]="{ display: showCancelModal ? 'block' : 'none' }"
+  tabindex="-1" role="dialog" aria-modal="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Confirmation d'annulation</h5>
+        <button type="button" class="btn-close" (click)="showCancelModal = false" aria-label="Fermer"></button>
+      </div>
+
+      <div class="modal-body">
+        <p *ngIf="selectedAppointmentToCancel">
+          Êtes-vous sûr de vouloir annuler ce rendez-vous prévu le
+          <strong>{{ formatDateFr(selectedAppointmentToCancel.appointmentDate) }}</strong> ?
+        </p>
+
+        <div class="mb-3">
+          <label for="cancelReason" class="form-label">Raison de l'annulation :</label>
+          <textarea id="cancelReason" class="form-control" [(ngModel)]="cancellationNote" rows="3"
+            placeholder="Indiquez la raison..."></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="showCancelModal = false">Non</button>
+        <button class="btn btn-danger" (click)="confirmCancelAppointment()">Oui, annuler</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Ajoute ceci pour le fond sombre -->
+<div class="modal-backdrop fade show" *ngIf="showCancelModal"></div>
+
+<!-- Modal pour la raison d'annulation -->
+<div class="modal fade" [ngClass]="{ show: showReasonModal }"
+    [ngStyle]="{ display: showReasonModal ? 'block' : 'none', backgroundColor: 'rgba(0, 0, 0, 0.5)' }" tabindex="-1"
+    role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Raison de l'annulation</h5>
+                <button type="button" class="btn-close" (click)="showReasonModal = false" aria-label="Fermer"></button>
+            </div>
+
+            <div class="modal-body">
+                <p class="mb-0">
+                   La raison de l'annulation :  {{ selectedAppointmentWithReason?.notes || 'Aucune raison fournie.' }}
+                </p>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" (click)="showReasonModal = false">Fermer</button>
+            </div>
+
+        </div>
+    </div>
+</div>

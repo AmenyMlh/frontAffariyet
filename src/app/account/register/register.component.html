@@ -1,0 +1,150 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+      <img src="assets/images/logo.png" alt="Logo Affariyet" class="logo">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Basculer la navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="#">Accueil</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-link" href="#listings">Annonces</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-link" href="#about">À propos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-link" href="#contact">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-link" routerLink="/auth/register">S'inscrire</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-link" (click)="navigateToLogin()">Se connecter</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+<!-- Alert Section -->
+<div *ngIf="showAlert" class="alert alert-{{ alertType }} alert-border-left alert-dismissible fade show custom-alert" role="alert">
+  {{ alertMessage }}
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" (click)="onCloseAlert()"></button> 
+</div>
+<div class="auth-page-wrapper pt-5">
+  <!-- auth page bg -->
+  <div class="auth-one-bg-position" id="auth-particles" style="background-image: url('assets/images/home2.jpg');"></div>
+
+  <div class="auth-page-content">
+    <div class="container">
+      <div class="row justify-content-center align-items-center" style="min-height: 20vh;">
+        <div class="col-md-8 col-lg-6 col-xl-5">
+          <div class="card mt-4">
+            <div class="card-body p-4">
+              <div class="text-center mt-2">
+                <h5>Créer un nouveau compte</h5>
+              </div>
+              <div class="p-2 mt-4">
+                <form [formGroup]="signUpForm" (ngSubmit)="onSubmit()">
+
+                  <p class="mb-3">Vous êtes un particulier ou une agence ?</p>
+                  <div class="mb-3">
+                    <div class="form-check form-check-inline">
+                      <input type="radio" id="roleIndividual" class="form-check-input" formControlName="role" value="INDIVIDUAL" />
+                      <label class="form-check-label" for="roleIndividual">Particulier</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input type="radio" id="roleAgency" class="form-check-input" formControlName="role" value="AGENCY" />
+                      <label class="form-check-label" for="roleAgency">Professionnel</label>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="lastName" class="form-label">Nom <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="lastName" placeholder="Entrez votre nom" formControlName="lastName" required />
+                    <div class="invalid-feedback">Nom requis</div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="firstName" class="form-label">Prénom <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="firstName" placeholder="Entrez votre prénom" formControlName="firstName" required />
+                    <div class="invalid-feedback">Prénom requis</div>
+                  </div>
+
+                  <div class="mb-3" *ngIf="signUpForm.get('role')?.value === 'AGENCY'">
+                    <label for="agencyName" class="form-label">Nom de l'agence</label>
+                    <input type="text" class="form-control" id="agencyName" placeholder="Entrez le nom de votre agence"formControlName="agencyName" />
+                    <div class="invalid-feedback">Nom de l'agence requis</div>
+                  </div>
+                  <div class="mb-3" *ngIf="signUpForm.get('role')?.value === 'AGENCY'">
+                    <label for="subscription" class="form-label">Choisissez votre abonnement <span class="text-danger">*</span></label>
+                    <select class="form-select" id="subscription" formControlName="subscriptionId" required>
+                      <option *ngFor="let subscription of subscriptions" [value]="subscription.id">
+                        {{ subscription.durationInMonths }}mois - {{ subscription.price }}TND
+                      </option>
+                    </select>
+                    <div class="invalid-feedback">Veuillez sélectionner un abonnement</div>
+                  </div>
+                  
+                  <div class="mb-3">
+                    <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="email" placeholder="Entrez votre email" formControlName="email" required />
+                    <div class="invalid-feedback">Veuillez entrer une adresse email valide</div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="password-input" class="form-label">Mot de passe <span class="text-danger">*</span></label>
+                    <div class="position-relative auth-pass-inputgroup">
+                      <input 
+                        [type]="hidePassword ? 'password' : 'text'" 
+                        class="form-control pe-5" 
+                        placeholder="Entrez votre mot de passe" 
+                        id="password-input" 
+                        formControlName="password" 
+                        required 
+                        [ngClass]="{ 'is-invalid': signUpForm.get('password')?.invalid && signUpForm.get('password')?.touched }"
+                      />
+                      <button 
+                        class="btn btn-link position-absolute end-0 top-0 text-decoration-none text-muted" 
+                        type="button" 
+                        (click)="hidePassword = !hidePassword"
+                      >
+                        <i class="mdi align-middle" [ngClass]="{'mdi-eye-off-outline': hidePassword, 'mdi-eye-outline': !hidePassword}"></i>
+                      </button>
+                      <div *ngIf="signUpForm.get('password')?.invalid && signUpForm.get('password')?.touched" class="invalid-feedback">
+                        <span *ngIf="signUpForm.get('password')?.hasError('required')">Le mot de passe est requis</span>
+                      </div>
+                    </div>
+                  </div>                  
+
+                  <div class="mb-3">
+                    <label for="phoneNumber" class="form-label">Numéro de téléphone <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="phoneNumber" placeholder="Entrez votre numéro de téléphone" formControlName="phoneNumber" required />
+                    <div class="invalid-feedback">Numéro de téléphone requis</div>
+                  </div>
+
+                  <div class="mt-4">
+                    <button type="submit" class="btn custom-btn w-100" [disabled]="signUpForm.invalid">
+                      S'inscrire
+                    </button>
+                  </div>
+
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 text-center">
+            <p class="mb-0">Vous avez déjà un compte ? 
+              <a routerLink="/auth/login" class="fw-semibold text-primary text-decoration-underline">
+                Se connecter
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

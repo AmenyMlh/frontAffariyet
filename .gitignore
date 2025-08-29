@@ -1,0 +1,29 @@
+# Angular build artifacts
+/dist
+/out-tsc
+/.angular
+
+# Node modules
+/node_modules
+
+# IDE files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment files
+*.env
+
+# Logs
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+pnpm-debug.log
+
+# OS files
+.DS_Store
+Thumbs.db

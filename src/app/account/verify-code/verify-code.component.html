@@ -1,0 +1,19 @@
+<!-- Alert Section -->
+<div *ngIf="showAlert" class="alert alert-{{ alertType }} alert-border-left alert-dismissible fade show custom-alert" role="alert">
+  {{ alertMessage }}
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" (click)="onCloseAlert()"></button> 
+</div>
+<div class="container">
+    <h2>Vérification en cours</h2>
+    
+    <div *ngIf="isLoading" class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Veuillez patienter...</p>
+    </div>
+  
+    
+    <p *ngIf="!isLoading && verifyCodeForm.invalid" class="text-danger">
+      Le code de vérification est incorrect. Veuillez réessayer.
+    </p>
+  </div>
+  

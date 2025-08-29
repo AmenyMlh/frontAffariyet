@@ -1,0 +1,117 @@
+<div class="container-fluid" *ngIf="appointment">
+    <!-- Breadcrumb -->
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h4 class="mb-sm-0">Détails du rendez-vous</h4>
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a routerLink="/home/dashboard">Accueil</a></li>
+                        <li class="breadcrumb-item"><a routerLink="/home/pages/apps/appointments">Rendez-vous</a></li>
+                        <li class="breadcrumb-item active">Détails</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <!-- Zone principale -->
+        <div class="col-xl-9">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Informations de la visite</h5>
+                    <span class="badge bg-success" *ngIf="appointment.status === 'CONFIRMED'">Confirmé</span>
+                    <span class="badge bg-success" *ngIf="appointment.status === 'VISITED'">Visité</span>
+                    <span class="badge bg-secondary" *ngIf="appointment.status === 'PENDING'">En attente</span>
+                    <span class="badge bg-danger" *ngIf="appointment.status === 'CANCELLED'">Annulé</span>
+                </div>
+                <div class="card-body">
+                    <p><strong>Date :</strong> {{ appointment.appointmentDate | date:'medium' }}</p>
+                    <p><strong>Propriété :</strong> {{property.title}}</p>
+                    <p><strong>Notes :</strong> {{ appointment.notes || 'Aucune note' }}</p>
+
+                    <!-- Confirmation côté agence -->
+                    <div
+                        *ngIf="currentUserRole === 'AGENCY' && appointment.status === 'CONFIRMED' && !appointment.agencyConfirmed">
+                        <button class="custom-btn" (click)="confirmVisitByAgency()">Confirmer la visite</button>
+                    </div>
+
+                    <!-- Confirmation côté client -->
+                    <div
+                        *ngIf="currentUserRole === 'INDIVIDUAL' && appointment.status === 'CONFIRMED' && !appointment.clientConfirmed">
+                        <button class="custom-btn" (click)="confirmVisitByClient()">Confirmer la visite</button>
+                    </div>
+
+                    <!-- Visite confirmée par les deux -->
+                    <div *ngIf="appointment.status === 'VISITED'">
+                        <span class="badge bg-success">Visite confirmée par les deux parties</span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Zone latérale -->
+        <div class="col-xl-3">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Client</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Nom :</strong> {{ client.firstName }} {{ client.lastName }}</p>
+                    <p><strong>Email :</strong> {{ client.email }}</p>
+                    <p><strong>Téléphone :</strong> {{ client.phoneNumber }}</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Agence</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Nom :</strong> {{ agency.agencyDTO?.agencyName }}</p>
+                    <p><strong>Email :</strong> {{ agency.email }}</p>
+                    <p><strong>Téléphone :</strong> {{ agency.phoneNumber }}</p>
+                </div>
+            </div>
+
+            <div *ngIf="currentUserRole === 'INDIVIDUAL' && appointment.status === 'VISITED'" class="card mt-3">
+                
+
+                    <div class="card-header">
+                        <h5 class="mb-0">Noter cette agence</h5>
+                    </div>
+                    <div class="card-body" *ngIf="!hasReviewed">
+
+                        <div class="star-rating">
+                            <i *ngFor="let star of [1,2,3,4,5]" class="ri-star-fill"
+                                [class.text-warning]="star <= newReview.rating"
+                                [class.text-secondary]="star > newReview.rating" (click)="setRating(star)"
+                                style="font-size: 1.8rem; cursor: pointer;">
+                            </i>
+                        </div>
+
+
+                        <!-- Champ commentaire -->
+                        <div class="mb-3">
+                            <label for="comment" class="form-label">Votre avis</label>
+                            <textarea id="comment" class="form-control" rows="3" required
+                                [(ngModel)]="newReview.comment" name="comment"></textarea>
+                        </div>
+
+                        <!-- Bouton d'envoi -->
+                        <button class="btn btn-success" (click)="submitReview()"
+                            [disabled]="!newReview.comment || !newReview.rating">
+                            Envoyer mon avis
+                        </button>
+                    </div>
+                    <div *ngIf="hasReviewed" class="alert alert-success mt-3">
+                        Vous avez déjà évalué cette agence pour ce rendez-vous.
+                    </div>
+
+               
+            </div>
+
+        </div>
+    </div>

@@ -1,0 +1,179 @@
+<div class="bg-light min-vh-100">
+  <div class="container py-4">
+    <div class="row">
+      
+      <!-- Colonne principale (feed des propriétés) -->
+      <div class="col-lg-8 col-md-12">
+        <div class="row">
+          <div class="mb-4" *ngFor="let property of properties">
+            <div class="card shadow-sm">
+
+              <!-- Header agence -->
+              <div class="card-header d-flex align-items-center justify-content-between bg-white border-0">
+                <div class="d-flex align-items-center mb-2">
+                  <img [routerLink]="['/home/pages/extra/profile', userId]" *ngIf="property.agencyProfilePicture" [src]="property.agencyProfilePicture" alt="Logo agence" class="rounded-circle me-2"
+                    style="cursor: pointer; width: 40px; height: 40px; object-fit: cover;">
+                  <h6 [routerLink]="['/home/pages/extra/profile', userId]" class="mb-0 text-decoration-none" style="cursor: pointer;">
+                    {{ property.agencyName }}
+                  </h6>
+                </div>
+                <i class="ri-more-2-fill"></i>
+              </div>
+
+              <!-- Affichage des images -->
+              <div class="card-body">
+                <div class="image-gallery d-flex">
+
+                  <!-- Afficher les 2 premières images normales -->
+                  <ng-container *ngFor="let img of property.images.slice(0,2); let i = index">
+                    <img [src]="img" class="thumbnail me-2" (click)="viewImage(property.images, i)" />
+                  </ng-container>
+
+                  <!-- Afficher la 3ᵉ image floutée s'il y a plus de 2 images -->
+                  <div *ngIf="property.images.length > 2" class="position-relative me-2" style="display: inline-block;">
+                    <img [src]="optimizeImage(property.images[2], 100, 100)" alt="Image 2" class="thumbnail blur-image"
+                      (click)="viewImage(property.images, 2)" />
+                    <div class="plus-overlay">
+                      +{{ property.images.length - 2 }}
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Corps de la carte -->
+              <div class="card-body">
+                <h4 class="card-title mb-2">{{ property.title }}</h4>
+                <div *ngIf="property.propertyStatus" class="status-tag mt-2">
+                  <span class="badge" [ngClass]="{
+                    'bg-success': property.propertyStatus === 'AVAILABLE',
+                    'bg-warning': property.propertyStatus === 'RENTED',
+                    'bg-danger': property.propertyStatus === 'SOLD'
+                  }">
+                    {{ getStatusLabel(property.propertyStatus) }}
+                  </span>
+                </div>
+                <p class="card-text">{{ property.description }}</p>
+                <p class="location"><i class="ri-map-pin-line"></i> {{ property.location }}</p>
+                <p class="price"><strong>{{ property.price | currency:'TND' }}</strong></p>
+
+                <div class="d-flex justify-content-between no-gap mt-3">
+                  <span class="like-container" (click)="toggleFavorite(property)" role="button" aria-label="Ajouter aux favoris" title="Ajouter aux favoris">
+                    <i [ngClass]="{
+                      'ri-heart-3-fill text-danger': property.isLiked,
+                      'ri-heart-3-line': !property.isLiked
+                    }"></i>
+                    <span class="like-count">{{property.likeCount}}</span>
+                  </span>
+
+                  <i class="ri-chat-3-line" (click)="openChat(property)"></i>
+                  <i class="ri-calendar-check-line"
+                    [class.text-muted]="bookedProperties.includes(property.id)"
+                    [class.pointer-events-none]="bookedProperties.includes(property.id)"
+                    [attr.title]="bookedProperties.includes(property.id) ? 'Déjà réservé pour cette propriété' : 'Prendre rendez-vous pour une visite'"
+                    (click)="!bookedProperties.includes(property.id) && openAppointment(property)">
+                  </i>
+                  <i class="ri-eye-line" [routerLink]="['/home/pages/apps/property', property.id]"></i>
+
+                </div>
+              </div>
+
+            </div>
+            <!-- End card -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Colonne droite (recommandations) -->
+      <div class="col-lg-4 col-md-12">
+        <h5 class="fw-bold mb-3">🔁 Recommandé pour vous</h5>
+
+        <div *ngIf="recommendedProperties.length === 0" class="text-muted">Aucune recommandation pour le moment.</div>
+
+        <div class="card mb-3 shadow-sm" *ngFor="let property of recommendedProperties">
+          <img *ngIf="property.images && property.images.length > 0"
+               [src]="property.images[0]"
+               class="card-img-top"
+               alt="Image propriété"
+               style="object-fit: cover; height: 150px;">
+          <div class="card-body">
+            <h6 class="card-title">{{ property.title }}</h6>
+            <p class="text-muted small mb-1"><i class="ri-map-pin-line"></i> {{ property.location }}</p>
+            <p class="mb-1"><strong>{{ property.price | currency:'TND' }}</strong></p>
+            <span class="badge bg-success" *ngIf="property.propertyStatus === 'AVAILABLE'">Disponible</span>
+            <span class="badge bg-warning text-dark" *ngIf="property.propertyStatus === 'RENTED'">Loué</span>
+            <span class="badge bg-danger" *ngIf="property.propertyStatus === 'SOLD'">Vendu</span>
+            <button class="btn btn-light border btn-sm mt-2 w-100 fw-medium" (click)="viewProperty(property)">Voir plus</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Vue de l'image en plein écran -->
+<div *ngIf="selectedImages.length > 0" class="image-viewer" (click)="closeImageView()">
+  <div class="image-container" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="closeImageView()">&#10005;</button>
+    <button class="prev-btn" (click)="changeImage(-1)">&#10094;</button>
+    <img [src]="selectedImages[currentImageIndex]" alt="Image agrandie" class="expanded-image" />
+    <button class="next-btn" (click)="changeImage(1)">&#10095;</button>
+  </div>
+</div>
+<!-- Composant de chat -->
+<app-chat *ngIf="showChat && selectedPropertyId != null " [propertyId]="selectedPropertyId"
+  [agencyName]="selectedAgencyName" (closeChat)="closeChat()">
+</app-chat>
+
+<!-- Modal Prise de Rendez-vous -->
+<div class="modal fade" tabindex="-1" role="dialog" [class.show]="showAppointmentModal"
+  [ngStyle]="{ 'display': showAppointmentModal ? 'block' : 'none' }" [attr.aria-hidden]="!showAppointmentModal"
+  aria-labelledby="appointmentModalLabel" aria-modal="true" style="background: rgba(0,0,0,0.5);">
+
+  <div class="modal-dialog modal-dialog-centered modal-md" role="document">
+    <div class="modal-content shadow-lg rounded-4">
+
+      <!-- Modal Header -->
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold" id="appointmentModalLabel">Prendre un rendez-vous</h5>
+        <button type="button" class="btn-close" aria-label="Fermer" (click)="showAppointmentModal = false"></button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body pt-2">
+        <form (ngSubmit)="submitAppointment()" #appointmentForm="ngForm">
+
+          <div class="mb-4">
+            <label for="appointmentDate" class="form-label fw-semibold">Date de visite </label>
+            <input type="date" id="appointmentDate" class="form-control form-control-lg"
+              [(ngModel)]="selectedDate" name="date" required (change)="onDateChange()" [min]="getToday()" />
+          </div>
+
+          <div class="mb-4">
+            <label for="appointmentTime" class="form-label fw-semibold">Heure de visite </label>
+            <select id="appointmentTime" class="form-select form-select-lg" [(ngModel)]="selectedTime" name="time" required>
+              <option value="" disabled selected>-- Sélectionnez une heure --</option>
+              <option *ngFor="let hour of timeSlots" [value]="hour" [disabled]="isUnavailable(hour)">
+                {{ hour }} <span *ngIf="isUnavailable(hour)"> - Indisponible</span>
+              </option>
+            </select>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-outline-secondary" (click)="showAppointmentModal = false">Annuler</button>
+        <button type="button" class="btn btn-success" [disabled]="!selectedDate || !selectedTime" (click)="submitAppointment()">Confirmer</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+
+<!-- Backdrop manuel si tu n'utilises pas Bootstrap natif -->
+<div class="modal-backdrop fade show" *ngIf="showAppointmentModal"></div>

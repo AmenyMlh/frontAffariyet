@@ -1,0 +1,221 @@
+<!-- Alert Section -->
+<div *ngIf="showAlert" class="alert alert-{{ alertType }} alert-border-left alert-dismissible fade show custom-alert"
+    role="alert">
+    {{ alertMessage }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"
+        (click)="onCloseAlert()"></button>
+</div>
+
+<div class="position-relative mx-n4 mt-n4">
+    <div class="profile-wid-bg profile-setting-img">
+        <img src="assets/images/profile-bg.jpg" class="profile-wid-img" alt="">
+        <div class="overlay-content">
+            <div class="text-end p-3">
+                <div class="p-0 ms-auto rounded-circle profile-photo-edit">
+                    <input id="profile-foreground-img-file-input" type="file" class="profile-foreground-img-file-input">
+                    <label for="profile-foreground-img-file-input" class="profile-photo-edit btn btn-light">
+                        <i class="ri-image-edit-line align-bottom me-1"></i> Modifier la couverture
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-xxl-3">
+        <div class="card mt-n5">
+            <div class="card-body p-4">
+                <div class="text-center">
+                    <div class="profile-user position-relative d-inline-block mx-auto  mb-4">
+                        <img [src]="profilePictureUrl"
+                            class="rounded-circle avatar-xl img-thumbnail user-profile-image" alt="user-profile-image">
+                        <div class="avatar-xs p-0 rounded-circle profile-photo-edit">
+                            <input id="profile-img-file-input" type="file" class="profile-img-file-input"
+                                (change)="onProfileImageSelected($event)">
+                            <label for="profile-img-file-input" class="profile-photo-edit avatar-xs">
+                                <span class="avatar-title rounded-circle bg-light text-body">
+                                    <i class="ri-camera-fill"></i>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    <h5 class="mb-1">{{userData?.firstName}} {{userData?.lastName}}</h5>
+                    <p class="text-muted mb-0">{{userData?.role}}</p>
+                </div>
+            </div>
+        </div><!--end card-->
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-5">
+                    <div class="flex-grow-1">
+                        <h5 class="card-title mb-0">Complétez votre profil</h5>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <a href="javascript:void(0);" class="badge bg-light text-primary fs-12">
+                            <i class="ri-edit-box-line align-bottom me-1"></i> Modifier
+                        </a>
+                    </div>
+                </div>
+                <div class="progress animated-progess custom-progress progress-label">
+                    <div class="progress-bar bg-danger" role="progressbar" style="width: 30%" aria-valuenow="30"
+                        aria-valuemin="0" aria-valuemax="100">
+                        <div class="label">30%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div><!--end col-->
+    <div class="col-xxl-9">
+        <div class="card mt-xxl-n5">
+            <div class="card-header">
+                <ul ngbNav #customNav="ngbNav" [activeId]="1"
+                    class="nav nav-tabs-custom rounded card-header-tabs border-bottom-0" role="tablist">
+                    <li [ngbNavItem]="1" class="nav-item">
+                        <a ngbNavLink class="nav-link" data-bs-toggle="tab" role="tab">
+                            <i class="fas fa-home"></i>
+                            Détails personnels
+                        </a>
+                        <ng-template ngbNavContent>
+                            <form [formGroup]="editProfileForm" action="javascript:void(0);">
+                                <div class="row">
+                                    <div class="col-lg-6" *ngIf="userData">
+                                        <div class="mb-3">
+                                            <label for="firstnameInput" class="form-label">Prénom</label>
+                                            <input type="text" class="form-control" id="firstnameInput"
+                                                formControlName="firstName" placeholder="Entrez votre prénom">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6" *ngIf="userData">
+                                        <div class="mb-3">
+                                            <label for="lastnameInput" class="form-label">Nom</label>
+                                            <input type="text" class="form-control" id="lastnameInput"
+                                                formControlName="lastName" placeholder="Entrez votre nom">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6" *ngIf="userData?.role=='AGENCY'">
+                                        <div class="mb-3">
+                                            <label for="agencyNameInput" class="form-label">Nom de l'agence</label>
+                                            <input type="text" class="form-control" id="agencyNameInput"
+                                                formControlName="agencyName"
+                                                placeholder="Entrez le nom de votre agence">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6" *ngIf="userData">
+                                        <div class="mb-3">
+                                            <label for="phonenumberInput" class="form-label">Numéro de téléphone</label>
+                                            <input type="text" class="form-control" id="phonenumberInput"
+                                                formControlName="phoneNumber"
+                                                placeholder="Entrez votre numéro de téléphone">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6" *ngIf="userData">
+                                        <div class="mb-3">
+                                            <label for="emailInput" class="form-label">Adresse e-mail</label>
+                                            <input type="email" class="form-control" id="emailInput"
+                                                formControlName="email" placeholder="Entrez votre adresse e-mail">
+                                        </div>
+                                    </div>
+                                    <!-- 📌 CIN (affiché pour tous les utilisateurs) -->
+                                    <div class="col-lg-6" *ngIf="userData">
+                                        <div class="mb-3">
+                                            <label for="cinFile" class="form-label">CIN</label>
+                                            <input type="file" class="form-control" id="cinFile" name="cinFile"
+                                                (change)="handleFileSelection($event, 'cinFile')" />
+                                        </div>
+                                    </div>
+
+                                    <!-- 🏢 RNE (affiché uniquement si le rôle est AGENCY) -->
+                                    <div class="col-lg-6" *ngIf="userData?.role === 'AGENCY'">
+                                        <div class="mb-3">
+                                            <label for="rneFile" class="form-label">RNE</label>
+                                            <input type="file" class="form-control" id="rneFile" name="rneFile"
+                                                (change)="handleFileSelection($event, 'rneFile')" />
+                                        </div>
+                                    </div>
+
+
+                                    <!-- 🧾 Patente (affiché uniquement si le rôle est AGENCY) -->
+                                    <div class="col-lg-6" *ngIf="userData?.role === 'AGENCY'">
+                                        <div class="mb-3">
+                                            <label for="patenteFile" class="form-label">Patente</label>
+                                            <input type="file" class="form-control" id="patenteFile" name="patenteFile"
+                                                (change)="handleFileSelection($event, 'patenteFile')" />
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-12">
+                                        <div class="hstack gap-2 justify-content-end">
+                                            <button type="submit" class="btn btn-success" (click)="onSubmit()">Mettre à
+                                                jour</button>
+                                            <button type="button" class="btn btn-soft-success"
+                                                routerLink="/home/pages/extra/profile">Annuler</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+                        </ng-template>
+
+                    </li>
+                    <li [ngbNavItem]="2" class="nav-item">
+                        <a ngbNavLink class="nav-link" data-bs-toggle="tab" role="tab">
+                            <i class="far fa-user"></i>
+                            Changer le mot de passe
+                        </a>
+                        <ng-template ngbNavContent>
+                            <form [formGroup]="changePasswordForm" action="javascript:void(0);">
+                                <div class="row g-2">
+                                    <div class="col-lg-4">
+                                        <div>
+                                            <label for="oldpasswordInput" class="form-label">Ancien mot de
+                                                passe*</label>
+                                            <input type="password" class="form-control" id="oldpasswordInput"
+                                                formControlName="oldPassword" placeholder="Enter current password">
+                                        </div>
+                                    </div><!--end col-->
+                                    <div class="col-lg-4">
+                                        <div>
+                                            <label for="newpasswordInput" class="form-label">Nouveau mot de
+                                                passe*</label>
+                                            <input type="password" class="form-control" id="newpasswordInput"
+                                                formControlName="newPassword" placeholder="Enter new password">
+                                        </div>
+                                    </div><!--end col-->
+                                    <div class="col-lg-4">
+                                        <div>
+                                            <label for="confirmpasswordInput" class="form-label">Confirmer mot de
+                                                passe*</label>
+                                            <input type="password" class="form-control" id="confirmpasswordInput"
+                                                formControlName="confirmPassword" placeholder="Confirm password">
+                                        </div>
+                                    </div><!--end col-->
+                                    <div class="col-lg-12">
+                                        <div class="mb-3">
+                                            <a href="javascript:void(0);"
+                                                class="link-primary text-decoration-underline">Mot de passe oublié ?</a>
+                                        </div>
+                                    </div><!--end col-->
+                                    <div class="col-lg-12">
+                                        <div class="text-end">
+                                            <button type="submit" class="btn btn-success"
+                                                (click)="onChangePasswordSubmit()">Changer mot de passe</button>
+                                        </div>
+                                    </div><!--end col-->
+                                </div><!--end row-->
+                            </form>
+
+                        </ng-template>
+                    </li>
+                </ul>
+            </div>
+            <div class="card-body p-4">
+                <div class="tab-content">
+                    <div [ngbNavOutlet]="customNav"></div>
+                </div>
+            </div>
+        </div>
+    </div><!--end col-->
+</div><!--end row-->

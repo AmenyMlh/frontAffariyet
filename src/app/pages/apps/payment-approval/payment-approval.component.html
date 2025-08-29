@@ -1,0 +1,140 @@
+
+<div class="row">
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-header">
+          <h4 class="card-title mb-0">Approbation des paiements</h4>
+        </div>
+  
+        <div class="card-body">
+          <div id="agencyList">
+            <div class="row g-4 mb-3">
+              <div class="col-sm-auto">
+                <div class="d-flex gap-1">
+                  <div class="search-box ms-2">
+                    <input
+                      type="text"
+                      class="form-control search"
+                      placeholder="Rechercher..."
+                      [(ngModel)]="searchTerm"
+                    />
+                    <i class="ri-search-line search-icon"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+  
+            <div class="table-responsive table-card mt-3 mb-1">
+              <table class="table">
+                <thead>
+                  <tr class="bg-light text-muted">
+                    <th>Nom agence</th>
+                    <th>Gérant</th>
+                    <th>Email</th>
+                    <th>Téléphone</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let data of payments" id="lj_{{data.paymentId}}">
+                    <td>
+                      <ngb-highlight
+                        [result]="data.agency?.agencyName"
+                        [term]="searchTerm"
+                      ></ngb-highlight>
+                    </td>
+                    <td>
+                      <ngb-highlight
+                        [result]="data.user?.firstName + ' ' + data.user?.lastName"
+                        [term]="searchTerm"
+                      ></ngb-highlight>
+                    </td>
+                    <td>
+                      <ngb-highlight
+                        [result]="data.user?.email"
+                        [term]="searchTerm"
+                      ></ngb-highlight>
+                    </td>
+                    <td>
+                      <ngb-highlight
+                        [result]="data.user?.phoneNumber"
+                        [term]="searchTerm"
+                      ></ngb-highlight>
+                    </td>
+                    <td>
+                      <div class="d-flex gap-2">
+                        <button
+                          class="btn link-primary"
+                          (click)="openDetailsModal(data, content)"
+                        >
+                          <i class="ri-eye-line"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+  
+            <div class="row justify-content-md-between align-items-md-center">
+              <div class="col col-sm-6"></div>
+              <div class="col col-sm-6 text-sm-right float-end"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <ng-template #content let-modal>
+    <div class="modal-header">
+      <h5 class="modal-title">Détails de l'utilisateur</h5>
+      <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="modal"
+        aria-label="Close"
+        (click)="close()"
+      ></button>
+    </div>
+   <div class="modal-body">
+  <div *ngIf="selectedPayment && selectedSubscription" class="payment-details">
+
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <p><strong>Nom Agence:</strong> {{ selectedPayment.agency?.agencyName }}</p>
+        <p><strong>Nom Gérant:</strong> {{ selectedPayment.user.firstName }} {{ selectedPayment.user.lastName }}</p>
+        <p><strong>Email:</strong> {{ selectedPayment.user.email }}</p>
+        <p><strong>Téléphone:</strong> {{ selectedPayment.user.phoneNumber }}</p>
+      </div>
+      <div class="col-md-6">
+        <p><strong>Durée de l'abonnement:</strong> {{ selectedSubscription?.durationInMonths }} mois</p>
+        <p><strong>Date de début:</strong> {{ selectedPayment?.startDate | date:'dd-MM-yyyy' }}</p>
+        <p><strong>Date de fin:</strong> {{ selectedPayment?.endDate | date:'dd-MM-yyyy'}}</p>
+        <p><strong>Prix de l'abonnement:</strong> {{ selectedPayment.amount }} TND</p>
+      </div>
+    </div>
+
+    <div *ngIf="selectedPayment?.attachment" class="attachment mb-3">
+      <p><strong>Fichier:</strong> 
+        <a [href]="selectedPayment.attachment" target="_blank" rel="noopener noreferrer" class="text-decoration-underline">
+          Voir le justificatif
+        </a>
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-footer" *ngIf="selectedPayment">
+  <button
+    type="button"
+    class="btn btn-success btn-lg"
+    (click)="approvePayment(selectedPayment?.paymentId)">
+    Approuver paiement
+  </button>
+</div>
+
+  </ng-template>
+  
+  

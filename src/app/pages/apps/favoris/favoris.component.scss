@@ -1,0 +1,219 @@
+.feed-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+  }
+  
+  .property-card {
+    width: 90%;
+    max-width: 600px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    background: #fff;
+    transition: transform 0.2s ease-in-out;
+  
+    &:hover {
+      transform: scale(1.02);
+    }
+  }
+  
+  .property-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+  
+  .property-info {
+    padding: 15px;
+  }
+  
+  h3 {
+    margin: 0;
+    font-size: 20px;
+    color: #333;
+  }
+  
+  .description {
+    font-size: 14px;
+    color: #555;
+    margin: 5px 0;
+  }
+  
+  .location {
+    font-size: 14px;
+    color: #777;
+  }
+  
+  .price {
+    font-size: 18px;
+    color: #28a745;
+    font-weight: bold;
+    margin: 10px 0;
+  }
+  .btn-success{
+    background-color: #3d5443ec;
+     }  
+  .no-gap i {
+      margin-right: 0; 
+    }
+    
+  .no-gap i:last-child {
+      margin-right: 0;
+    }
+    .modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+}
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+.image-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;  
+  align-items: center;
+  gap: 5px;  
+}
+
+.thumbnail {
+  width: 300px;  
+  height: 200px; 
+  object-fit: cover; 
+  cursor: pointer;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+.thumbnail:hover {
+  transform: scale(1.1); 
+  
+}
+/* Effet de flou pour l'arrière-plan */
+.image-viewer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7); /* Fond sombre */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050;
+  backdrop-filter: blur(5px); /* Applique le flou à l'arrière-plan */
+}
+
+/* Style de l'image agrandie */
+.image-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  padding: 10px;
+  border-radius: 10px;
+  max-width: 80vw;  /* Ajuste la largeur maximale */
+  max-height: 80vh; /* Ajuste la hauteur maximale */
+}
+
+.expanded-image {
+  max-width: 90vw;   
+  max-height: 80vh;  
+  width: auto;
+  height: auto;
+  object-fit: contain; 
+  display: block;
+  margin: 0 auto;
+}
+
+
+.image-viewer {
+  cursor: pointer;
+}
+
+.image-container {
+  cursor: default;
+}
+
+button.prev-btn,
+button.next-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(255, 255, 255, 0.6);
+  color: rgb(113, 109, 109);
+  border: none;
+  font-size: 2rem;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 100;
+}
+
+button.prev-btn {
+  left: 10px;
+}
+
+button.next-btn {
+  right: 10px;
+}
+
+button.prev-btn:hover,
+button.next-btn:hover {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: rgba(255, 255, 255, 0.6);
+  color: rgb(113, 109, 109);
+  border: none;
+  font-size: 2rem;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 100;
+}
+
+.close-btn:hover {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+.blur-image {
+  filter: blur(2px);
+  transform: scale(1.05); /* petit zoom */
+  cursor: pointer;
+}
+
+.plus-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-weight: bold;
+  font-size: 22px;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.7);
+}
+.like-count {
+    font-weight: 600;
+    color: #454344b8;
+    font-size: 0.9rem;
+    margin-left: 0.3rem; 
+    line-height: 1;
+  }

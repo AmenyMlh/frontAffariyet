@@ -1,0 +1,200 @@
+<!-- home.component.html -->
+<div class="container-fluid">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+      <img src="assets/images/logo.png" alt="Logo Affariyet" class="logo">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Basculer la navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="#">Accueil</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-link" href="#listings">Annonces</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-link" href="#about">À propos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-link" href="#contact">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-link" (click)="navigateToRegister()">S'inscrire</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-link" (click)="navigateToLogin()">Se connecter</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Section Hero -->
+  <section class="hero-section" style="background-image: url('assets/images/home2.jpg'); height: 90vh; background-size: cover; background-position: center;">
+    <div class="container d-flex justify-content-center align-items-center h-100 text-center text-white">
+      <div>
+        <h1 class="display-4">Trouvez la maison de vos rêves</h1>
+        <p class="lead">Explorez les meilleures propriétés de votre région.</p>
+        <button class="btn custom-btn btn-lg" (click)="navigateToListings()">Voir les Annonces</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Annonces en vedette -->
+  <section id="listings" class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-5">Annonces en vedette</h2>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="card">
+            <img src="assets/images/apartment1.jpg" class="card-img-top" alt="Annonce 1">
+            <div class="card-body">
+              <h5 class="card-title">Belle maison familiale</h5>
+              <p class="card-text">4 Chambres, 3 Salles de bains, 2 Garages</p>
+              <a href="#" class="btn detail-btn">Voir les détails</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card">
+            <img src="assets/images/apartment2.jpeg" class="card-img-top" alt="Annonce 2">
+            <div class="card-body">
+              <h5 class="card-title">Appartement moderne</h5>
+              <p class="card-text">2 Chambres, 1 Salle de bain</p>
+              <a href="#" class="btn detail-btn">Voir les détails</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card">
+            <img src="assets/images/villa1.jpg" class="card-img-top" alt="Annonce 3">
+            <div class="card-body">
+              <h5 class="card-title">Villa de luxe</h5>
+              <p class="card-text">5 Chambres, 6 Salles de bains, Piscine</p>
+              <a href="#" class="btn detail-btn">Voir les détails</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+   <!-- Section À propos -->
+   <section id="about" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center mb-4">À propos de nous</h2>
+      <div class="row">
+        <div class="col-md-6">
+          <h4>Qui sommes-nous ?</h4>
+          <p>Nous sommes un marché immobilier en ligne, dédié à vous aider à trouver la maison de vos rêves. Nous mettons à votre disposition des annonces vérifiées et des informations complètes pour vous permettre de faire les meilleurs choix pour votre futur chez-vous.</p>
+        </div>
+        <div class="col-md-6">
+          <h4>Notre mission</h4>
+          <p>Notre mission est de faciliter l'accès au marché immobilier en offrant une plateforme simple et intuitive pour acheter, vendre et louer des biens immobiliers. Nous voulons être le site de référence pour tous vos besoins immobiliers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- Section Abonnements -->
+<section id="subscriptions" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-4">Nos Abonnements</h2>
+    <p class="text-center mb-5">Choisissez l'abonnement qui vous convient le mieux et profitez de tous nos services premium.</p>
+    <div class="row">
+      <div class="col-md-3">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title text-center">1 Mois</h5>
+            <p class="card-text text-center">120dt</p>
+            <ul>
+              <li>Accès aux annonces</li>
+              <li>Support client</li>
+              <li>Limite d'annonces : 5 annonces</li> 
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title text-center">3 Mois</h5>
+            <p class="card-text text-center">360dt</p>
+            <ul>
+              <li>Accès aux annonces</li>
+              <li>Support client</li>
+              <li>Notifications personnalisées</li>
+              <li>Limite d'annonces : 15 annonces</li> 
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title text-center">6 Mois</h5>
+            <p class="card-text text-center">600dt</p>
+            <ul>
+              <li>Accès aux annonces</li>
+              <li>Support client</li>
+              <li>Notifications personnalisées</li>
+              <li>Limite d'annonces : 30 annonces</li> 
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title text-center">12 Mois</h5>
+            <p class="card-text text-center">900dt</p>
+            <ul>
+              <li>Accès aux annonces</li>
+              <li>Support client</li>
+              <li>Notifications personnalisées</li>
+              <li>Réductions spéciales sur les services</li>
+              <li>Nombre d'annonces illimité</li> 
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Section Contact -->
+<section id="contact" class="py-5 bg-contact">
+  <div class="container">
+    <h2 class="text-center mb-4 text-white">Contactez-nous</h2>
+    <div class="row">
+      <div class="col-md-6">
+        <h4 class="text-white">Nous contacter</h4>
+        <p >Vous avez des questions ou besoin d'informations supplémentaires ? N'hésitez pas à nous contacter en remplissant le formulaire ci-dessous.</p>
+        <form>
+          <div class="mb-3">
+            <label for="name" class="form-label">Nom</label>
+            <input type="text" class="form-control" id="name" placeholder="Votre nom" required>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" placeholder="Votre email" required>
+          </div>
+          <div class="mb-3">
+            <label for="message" class="form-label">Message</label>
+            <textarea class="form-control" id="message" rows="4" placeholder="Votre message" required></textarea>
+          </div>
+          <button type="submit" class="btn contact-btn">Envoyer</button>
+        </form>
+      </div>
+      <div class="col-md-6">
+        <h4 class="text-white">Nos informations</h4>
+        <p><strong>Email:</strong> contactaffariyet.com</p>
+        <p><strong>Téléphone:</strong> +216 22 33 44 55</p>
+        <p><strong>Adresse:</strong> 123 Rue de l'Immobilier, Tunis, Tunisie</p>
+      </div>
+    </div>
+  </div>
+</section>

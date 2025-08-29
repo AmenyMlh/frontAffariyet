@@ -1,0 +1,25 @@
+/* You can add global styles to this file, and also import other style files */
+.toast {
+  min-width: 300px !important;   // largeur minimale
+  max-width: 500px !important;   // largeur maximale
+  padding: 20px 24px !important; // espace intérieur
+  font-size: 16px !important;    // taille du texte
+  line-height: 1.6;
+  border-radius: 20px;           // coins arrondis
+}
+
+.toast-success {
+  background-color: #6cb37e !important;
+  border-left: 6px solid #247336 !important;
+  color: #155724 !important;
+}
+
+
+
+// Toast d'erreur
+.toast-error {
+    
+  background-color: #c55661 !important; 
+  border-left: 6px solid #961818 !important;
+  color: #650202 !important;
+}

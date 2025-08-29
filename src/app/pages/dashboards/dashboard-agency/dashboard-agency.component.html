@@ -1,0 +1,72 @@
+<div *ngIf="isActive; else payMessage">
+<div class="dashboard-agency container my-3">
+  <h3 class="text-center">Statistiques des propriétés</h3>
+
+  <!-- Statistique principale -->
+  <div class="row g-3 mb-3">
+    <div class="col-md-4">
+      <div class="card border-top border-5 shadow-sm h-100">
+        <div class="card-body d-flex align-items-center">
+          <div class="flex-grow-1">
+            <p class="text-muted mb-1 small">Total propriétés</p>
+            <h2 class="mb-0 animated-number">{{ displayTotalProperties }}</h2>
+          </div>
+          <div class="ms-2 fs-1 text-primary">
+            <i class="bi bi-building"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Graphiques -->
+  <div class="row g-3">
+    <!-- Répartition par type -->
+    <div class="col-md-6" *ngIf="typeChartOptions.series?.length && typeChartOptions.chart">
+      <div class="card shadow-sm h-100">
+        <div class="card-header text-white py-2 px-3">
+          <h6 class="mb-0">Répartition par type</h6>
+        </div>
+        <div class="card-body py-3 px-2">
+          <apx-chart 
+            [series]="typeChartOptions.series"
+            [chart]="typeChartOptions.chart"
+            [labels]="typeChartOptions.labels"
+            [responsive]="typeChartOptions.responsive"
+            [colors]="typeChartOptions.colors || []">
+          </apx-chart>
+        </div>
+      </div>
+    </div>
+
+    <!-- Répartition par statut -->
+    <div class="col-md-6" *ngIf="statusChartOptions.series?.length && statusChartOptions.chart">
+      <div class="card shadow-sm h-100">
+        <div class="card-header text-white py-2 px-3">
+          <h6 class="mb-0">Répartition par statut</h6>
+        </div>
+        <div class="card-body py-3 px-2">
+          <apx-chart 
+            [series]="statusChartOptions.series"
+            [chart]="statusChartOptions.chart"
+            [labels]="statusChartOptions.labels"
+            [responsive]="statusChartOptions.responsive"
+            [colors]="statusChartOptions.colors || []">
+          </apx-chart>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alerte si aucune donnée -->
+  <div *ngIf="!typeChartOptions.series?.length && !statusChartOptions.series?.length" class="alert alert-warning mt-3 text-center">
+    Aucune donnée disponible.
+  </div>
+</div>
+</div>
+
+<ng-template #payMessage>
+  <div class="alert alert-warning" role="alert">
+    Votre abonnement n’est pas actif. Merci de procéder au paiement pour accéder à cette fonctionnalité.
+  </div>
+</ng-template>

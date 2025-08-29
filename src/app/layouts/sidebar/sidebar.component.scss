@@ -1,0 +1,13 @@
+.logo-image {
+    height: 100px;
+    width: 150px;
+    object-fit: contain; 
+  }
+
+.sidebar-radius{
+  border-top-right-radius: 17px;
+  border-bottom-right-radius: 17px;
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+  

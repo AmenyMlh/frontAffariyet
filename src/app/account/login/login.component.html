@@ -1,0 +1,115 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+    <img src="assets/images/logo.png" alt="Logo Affariyet" class="logo">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Basculer la navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="#">Accueil</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link btn btn-link" href="#listings">Annonces</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link btn btn-link" href="#about">À propos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link btn btn-link" href="#contact">Contact</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link btn btn-link" routerLink="/auth/register">S'inscrire</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link btn btn-link" (click)="navigateToLogin()">Se connecter</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="auth-page-wrapper pt-5">
+  <!-- Fond de la page d'authentification -->
+  <div class="auth-one-bg-position" id="auth-particles" style="background-image: url('assets/images/home2.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;height: 100vh;">
+    <!--<div class="bg-overlay"></div>-->
+    <!--<div class="shape">
+      <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 120">
+        <path d="M 0,36 C 144,53.6 432,123.2 720,124 C 1008,124.8 1296,56.8 1440,40L1440 140L0 140z"></path>
+      </svg>
+    </div>-->
+  </div>
+
+  <!-- Contenu de la page d'authentification -->
+  <div class="auth-page-content">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="text-center mt-sm-5 mb-4 text-white-50">
+            <div>
+              <a href="" class="d-inline-block auth-logo"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6 col-xl-5">
+          <div class="card mt-4">
+            <div class="card-body p-4">
+              <div class="text-center mt-2">
+                <h5>Bienvenue !</h5>
+                <p class="text-muted">Connectez-vous pour continuer sur Affariyet.</p>
+              </div>
+              <div class="p-2 mt-4">
+                <form [formGroup]="signInForm" (ngSubmit)="onSubmit()">
+                  <div class="mb-3">
+                    <label class="form-label" for="username">Email</label>
+                    <input type="email" class="form-control" id="email" formControlName="email"
+                           [ngClass]="{ 'is-invalid': submitted && f['email'].errors }"
+                           placeholder="Entrez votre email">
+                    <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+                      <div *ngIf="f['email'].errors['required']">L'email est requis</div>
+                      <div *ngIf="f['email'].errors['email']">L'email doit être valide</div>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <div class="float-end">
+                      <a routerLink="/auth/forgot-password" class="text-muted">Mot de passe oublié ?</a>
+                    </div>
+                    <label class="form-label" for="password-input">Mot de passe</label>
+                    <div class="position-relative auth-pass-inputgroup mb-3">
+                      <input [type]="fieldTextType ? 'text' : 'password'" class="form-control pe-5" placeholder="Entrez votre mot de passe" id="password-input" formControlName="password"
+                             [ngClass]="{ 'is-invalid': submitted && f['password'].errors }">
+                      <button class="btn btn-link position-absolute end-0 top-0 text-decoration-none text-muted" type="button" id="password-addon">
+                        <i class="mdi align-middle" [ngClass]="{'mdi-eye-off-outline': !fieldTextType, 'mdi-eye-outline': fieldTextType}" (click)="toggleFieldTextType()"></i>
+                      </button>
+                      <div *ngIf="submitted && f['password'].errors" class="invalid-feedback">
+                        <span *ngIf="f['password'].errors['required']">Le mot de passe est requis</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="auth-remember-check">
+                    <label class="form-check-label" for="auth-remember-check">Se souvenir de moi</label>
+                  </div>
+
+                  <div class="mt-4">
+                    <button class="btn custom-btn w-100" type="submit">Se connecter</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 text-center">
+            <p class="mb-0">Pas de compte ? <a routerLink="/auth/register" class="fw-semibold text-primary text-decoration-underline">Inscrivez-vous</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-toasts aria-live="polite" aria-atomic="true"></app-toasts>
